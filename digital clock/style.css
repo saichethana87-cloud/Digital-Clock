@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #312e81);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Clock and Stopwatch Cards */
+.clock-section,
+.stopwatch-section {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px 25px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Digital Clock */
+.clock {
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+#ampm {
+    font-size: 20px;
+    margin-left: 8px;
+}
+
+.date {
+    font-size: 17px;
+    opacity: 0.85;
+}
+
+/* Stopwatch */
+.stopwatch {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+#stopwatch-milliseconds {
+    font-size: 28px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#startBtn {
+    background: #22c55e;
+    color: white;
+}
+
+#pauseBtn {
+    background: #f59e0b;
+    color: white;
+}
+
+#resetBtn {
+    background: #ef4444;
+    color: white;
+}
+
+#lapBtn {
+    background: #3b82f6;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* Lap Times */
+.laps {
+    margin-top: 30px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.laps h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+#lapList {
+    list-style: none;
+}
+
+#lapList li {
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .clock {
+        font-size: 38px;
+    }
+
+    .stopwatch {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 15px;
+    }
+
+    .clock-section,
+    .stopwatch-section {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .clock {
+        font-size: 30px;
+    }
+
+    .stopwatch {
+        font-size: 27px;
+    }
+}
+/* Theme Toggle Button */
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #111827;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+}
+
+/* Light Mode */
+
+body.light-mode {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe, #e0e7ff);
+    color: #111827;
+}
+
+body.light-mode .clock-section,
+body.light-mode .stopwatch-section {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .theme-toggle {
+    background: #111827;
+    color: white;
+}
